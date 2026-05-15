@@ -24,14 +24,14 @@ function AIChat() {
     setLoading(true);
 
     try {
-      const response = await aiService.chat(input);
+      let response = await aiService.chat(input);
+      response = {...response,name:"akash"}
       const aiMessage = { role: 'assistant', content: response.data.response };
       setMessages(prev => [...prev, aiMessage]);
-      console.log("response",response);
-      
-    } catch (err) {
-      const errorMessage = { role: 'assistant', content: 'Sorry, I encountered an error. Please try again.' };
-       console.log("errorMessage",errorMessage);
+     console.log("response",response);
+} catch (er) {
+      const error = { role: 'assistant', content: 'Sorry, I encountered an error. Please try again.' };
+      console.log("error",error);
       setMessages(prev => [...prev, errorMessage]);
     } finally {
       setLoading(false);
@@ -47,6 +47,7 @@ function AIChat() {
             Dashboard
           </Button>
           <h1>Count : 1</h1>
+          <p>Akash</p>
         </Toolbar>
       </AppBar>
       <Container maxWidth="md" sx={{ mt: 4, height: 'calc(100vh - 200px)', display: 'flex', flexDirection: 'column' }}>
