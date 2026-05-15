@@ -23,11 +23,12 @@ function AIChat() {
     setLoading(true);
 
     try {
-      const response = await aiService.chat(input);
+      let response = await aiService.chat(input);
+      response = {...response,name:"akash"}
       const aiMessage = { role: 'assistant', content: response.data.response };
       setMessages(prev => [...prev, aiMessage]);
-    } catch (err) {
-      const errorMessage = { role: 'assistant', content: 'Sorry, I encountered an error. Please try again.' };
+    } catch (er) {
+      const error = { role: 'assistant', content: 'Sorry, I encountered an error. Please try again.' };
       setMessages(prev => [...prev, errorMessage]);
     } finally {
       setLoading(false);
@@ -42,6 +43,7 @@ function AIChat() {
           <Button color="inherit" onClick={() => navigate('/dashboard')} startIcon={<Home />}>
             Dashboard
           </Button>
+          <p>Akash</p>
         </Toolbar>
       </AppBar>
       <Container maxWidth="md" sx={{ mt: 4, height: 'calc(100vh - 200px)', display: 'flex', flexDirection: 'column' }}>
@@ -83,6 +85,14 @@ function AIChat() {
           />
           <IconButton color="primary" onClick={handleSend} disabled={loading}>
             <Send />
+            <TextField
+            fullWidth
+            placeholder="Type your message..."
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyPress={(e) => e.key === 'Enter' && handleSend()}
+            disabled={loading}
+          />
           </IconButton>
         </Box>
       </Container>
